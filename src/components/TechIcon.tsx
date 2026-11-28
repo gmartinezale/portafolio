@@ -11,6 +11,7 @@ import {
 } from "react-icons/si";
 import { FaAws } from "react-icons/fa";
 import { Tooltip } from "@heroui/react";
+import type { Dictionary } from "@/i18n/types";
 
 interface Tech {
   icon: React.ElementType;
@@ -31,12 +32,12 @@ const techs: Tech[] = [
   { icon: FaAws,         name: "AWS",            color: "#FF9900" },
 ];
 
-export default function TechIcons() {
+export default function TechIcons({ dict }: { dict: Dictionary["tech"] }) {
   return (
     <section className="my-16">
       <div className="mb-8">
-        <h2 className="text-2xl font-bold text-white">Tecnologías que uso</h2>
-        <p className="text-gray-500 text-sm mt-1">Stack de desarrollo actual</p>
+        <h2 className="text-2xl font-bold text-white">{dict.title}</h2>
+        <p className="text-gray-500 text-sm mt-1">{dict.subtitle}</p>
       </div>
 
       <div className="flex flex-wrap gap-3">

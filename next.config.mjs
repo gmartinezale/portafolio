@@ -28,6 +28,21 @@ const securityHeaders = [
 ];
 
 const nextConfig = {
+  experimental: {
+    // 404 propio para rutas sin [lang] (el root layout vive en app/[lang]).
+    globalNotFound: true,
+  },
+  // El español es el idioma por defecto y se sirve en "/" sin redirección
+  // visible; /en es la versión en inglés. Ver src/i18n/config.ts.
+  async rewrites() {
+    return [{ source: "/", destination: "/es" }];
+  },
+  async redirects() {
+    return [
+      { source: "/es", destination: "/", permanent: true },
+      { source: "/es/:path*", destination: "/:path*", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {
