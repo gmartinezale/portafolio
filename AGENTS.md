@@ -9,6 +9,7 @@ Portafolio personal de una sola página, **bilingüe** (español por defecto en 
 - **HeroUI v3.2** (`@heroui/react`) — hoy sólo se usa `Tooltip`. `@react-aria/ssr` y `@react-aria/utils` están como dependencias directas sólo para cumplir los peers de HeroUI.
 - **react-icons** (`si`, `fa`, `hi`)
 - Gestor de paquetes: **pnpm 10.11** (fijado en `packageManager`). No usar npm ni yarn.
+- **Node 26** en Vercel, fijado con `engines.node: "26.x"` en `package.json`, que manda sobre la versión de Project Settings (Vercel ya no acepta 20.x; hoy ofrece 22.x, 24.x y 26.x). En local funciona con Node 22 o superior, pero con una versión menor a 26 pnpm muestra el aviso `Unsupported engine`; con `nvm install 26` desaparece.
 
 Se quedan a propósito en su versión mayor actual: **ESLint 9** (los plugins de `eslint-config-next` aún no declaran soporte para ESLint 10) y **TypeScript 5** (TS 7 es el compilador nativo nuevo; no está probado con el chequeo de tipos de Next).
 
